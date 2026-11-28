@@ -806,22 +806,34 @@ const LOGOS = {
   "San Jose Sea Lions":    "https://res.cloudinary.com/pwhl-low/image/upload/c_fill,w_1200/q_auto/f_auto/SJ-Logo-Primary-11.6.26"
 };
 
+// Each team's result description lives in its own text file in the team_descriptions folder
+// (e.g. team_descriptions/seattle.txt). Edit those files to change the text. No code changes needed.
+// TODO: add each expansion team's Instagram post/reel URL (leave "PLACEHOLDER" to skip the embed)
+const DESC_BASE = "https://365hockeygirl.github.io/pwhl-quiz/team_descriptions/";
 const TEAM_INFO = {
-  "Seattle Torrent":      { desc: "As a Seattle Torrent fan, you’ll follow Captain America herself, 5× Olympian Hilary Knight, into battle. You listen to grunge, KEXP, and pop-punk. Your game day hype song? Can’t Hold Us by Macklemore. Your post-game snack? Dicks Drive-In. You’ll support this toothpaste team til the end. Welcome to the Show. — 365 Hockey Girl 🌊", instagram: "https://www.instagram.com/p/DR2vozQEgOc/" },
-  "Vancouver Goldeneyes": { desc: "As a Vancouver Goldeneyes fan, you have QUEEN ENERGY✨ You cheer for superstar Sarah Nurse, and have the sweetest goalie duo between Emerance Maschmeyer and Kristen Campbell. You get to be part of the largest crowd in the league… and did I mention you’re the only team with your own arena? Your team’s Flying V celly is so cute. Welcome to the flock! 🦆 — 365 Hockey Girl", instagram: "https://www.instagram.com/reel/DT3KyQtkbvQ/" },
-  "Boston Fleet":         { desc: "As a Boston Fleet fan, you adore caesar salad connoisseur Aerin Frankel AKA the green monster AKA the best goalie in the world. You cheered on Megan Keller as she got the gold medal game winner for USA and Alina Müller as she got the bronze medal game winner for Switzerland. There’s something special about this team this year. Everybody can feel it. As part of the Crew, you’re probably rocking a stylish sailor hat.⚓  — 365 Hockey Girl", instagram: "https://www.instagram.com/p/DUoGM2gkRB1/?img_index=1" },
-  "New York Sirens":      { desc: "As a New York Sirens fan, you have been through hell and back. Other teams complain about losing games but they don’t know pain. Young stars like Sarah Fillier, Kristyna Kaltounkova, and Casey O’Brien are giving you something new: hope. You’re excited to cheer them on at Madison Square Garden. Could this year really be different? WEE-WOO 🚨 — 365 Hockey Girl", instagram: "https://www.instagram.com/p/DUJLTV5kSJQ/?img_index=1" },
-  "Minnesota Frost":      { desc: "As a Minnesota Frost fan, all you do is win. As the only team to ever win the Walter Cup, the rest of the league might view you as an enemy, but Frost fans take care of each other. You love cheering for black cat golden retriever duo Taylor Heise and Grace Zumwinkle. FEEL THE FROST 💜 — 365 Hockey Girl", instagram: "https://www.instagram.com/p/DKIyn3AsXxG/?img_index=1&igsh=YW96am9td2RwNWNk" },
-  "Montreal Victoire":    { desc: "As a Montreal Victoire fan, your hero is Captain Clutch — the GOAT, Marie-Philip Poulin. You love watching Poulin and her wife Laura Stacey light it up together, fueled by arena poutine and the electric crowd at Place Bell. You have the best logo in the league. Victoire is totally winning the Cup this year.🏆 — 365 Hockey Girl 💖", instagram: "https://www.instagram.com/p/DTG3MEBgSff" },
-  "Ottawa Charge":        { desc: "As an Ottawa Charge fan, you know coach Carla Was Right About Everything. You stan goalie Gwyn Philips. You celebrate women in uniform. Your crowd always has the best vibes, and you’ll support this team through thick and thin. Welcome to the family! — 365 Hockey Girl ⚡", instagram: "https://www.instagram.com/reel/DSeAALEjXBI" },
-  "Toronto Sceptres":     { desc: "Emma Maltais?! As a Toronto Sceptres fan, you’re Canada Down — chaotic, fearless, and absolutely the life of the party. But behind the smiles and energy is a relentless competitor who never quits. Are you ready for it? — 365 Hockey Girl 💪", instagram: "https://www.instagram.com/reel/DToZcWnAMK_" },
-  // TODO: write the result description for each expansion team
-  // TODO: add each team's Instagram post/reel URL (leave "PLACEHOLDER" to skip the embed)
-  "Detroit Clutch":        { desc: "TODO: Detroit Clutch result description — 365 Hockey Girl", instagram: "PLACEHOLDER" },
-  "Hamilton Havoc":        { desc: "TODO: Hamilton Havoc result description — 365 Hockey Girl", instagram: "PLACEHOLDER" },
-  "Las Vegas Vanguards":   { desc: "TODO: Las Vegas Vanguards result description — 365 Hockey Girl", instagram: "PLACEHOLDER" },
-  "San Jose Sea Lions":    { desc: "TODO: San Jose Sea Lions result description — 365 Hockey Girl", instagram: "PLACEHOLDER" }
+  "Seattle Torrent":        { file: "seattle", instagram: "https://www.instagram.com/p/DR2vozQEgOc/" },
+  "Vancouver Goldeneyes":   { file: "vancouver", instagram: "https://www.instagram.com/reel/DT3KyQtkbvQ/" },
+  "Boston Fleet":           { file: "boston", instagram: "https://www.instagram.com/p/DUoGM2gkRB1/?img_index=1" },
+  "New York Sirens":        { file: "newyork", instagram: "https://www.instagram.com/p/DUJLTV5kSJQ/?img_index=1" },
+  "Minnesota Frost":        { file: "minnesota", instagram: "https://www.instagram.com/p/DKIyn3AsXxG/?img_index=1&igsh=YW96am9td2RwNWNk" },
+  "Montreal Victoire":      { file: "montreal", instagram: "https://www.instagram.com/p/DTG3MEBgSff" },
+  "Ottawa Charge":          { file: "ottawa", instagram: "https://www.instagram.com/reel/DSeAALEjXBI" },
+  "Toronto Sceptres":       { file: "toronto", instagram: "https://www.instagram.com/reel/DToZcWnAMK_" },
+  "Detroit Clutch":         { file: "detroit", instagram: "PLACEHOLDER" },
+  "Hamilton Havoc":         { file: "hamilton", instagram: "PLACEHOLDER" },
+  "Las Vegas Vanguards":    { file: "lasvegas", instagram: "PLACEHOLDER" },
+  "San Jose Sea Lions":     { file: "sanjose", instagram: "PLACEHOLDER" }
 };
+
+// Load every description file up front so results show instantly
+const descPromises = {};
+Object.keys(TEAM_INFO).forEach(function(team) {
+  descPromises[team] = fetch(DESC_BASE + TEAM_INFO[team].file + ".txt")
+    .then(function(r) { return r.ok ? r.text() : ""; })
+    .then(function(t) { TEAM_INFO[team].desc = t.trim(); })
+    .catch(function() { TEAM_INFO[team].desc = ""; });
+});
+
 
 // ============================================================
 // MEDIA — update image paths and YouTube video IDs here
@@ -1155,7 +1167,10 @@ function showResult() {
     document.getElementById('r-logo').src = LOGOS[winner];
     document.getElementById('r-logo').style.filter = 'drop-shadow(0 0 18px ' + GLOW_COLORS[winner] + ') drop-shadow(0 0 32px ' + GLOW_COLORS[winner] + ')';
     document.getElementById('r-team').textContent = winner;
-    document.getElementById('r-desc').textContent = TEAM_INFO[winner].desc;
+    const descEl = document.getElementById('r-desc');
+    descEl.textContent = TEAM_INFO[winner].desc || '';
+    // if the file hasn't finished loading yet, fill it in as soon as it arrives
+    descPromises[winner].then(function() { descEl.textContent = TEAM_INFO[winner].desc || ''; });
 
     const igUrl = TEAM_INFO[winner].instagram;
     const igWrapper = document.getElementById('ig-embed-wrapper');
@@ -1216,7 +1231,6 @@ const GLOW_COLORS = {
   "Montreal Victoire":    "#3f51b5",
   "Ottawa Charge":        "#ffe600",
   "Toronto Sceptres":     "#2196f3",
-  // TODO: pick a glow color (hex) for each expansion team's logo
   "Detroit Clutch":        "#cd2425",
   "Hamilton Havoc":        "#f3b616",
   "Las Vegas Vanguards":   "#16365a",
