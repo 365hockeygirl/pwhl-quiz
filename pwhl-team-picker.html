@@ -14,10 +14,6 @@
 <meta name="twitter:image" content="https://365hockeygirl.github.io/pwhl-quiz/preview.png" />
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  /* Gotham is a licensed font, so it can't be loaded from Google Fonts.
-     It will show for anyone who has it installed. Montserrat (very similar) is the fallback.
-     TODO: to show Gotham for everyone, buy a web license (typography.com), upload the font files
-     to the repo, and uncomment/update the url() lines below. */
   @font-face {
     font-family: 'Gotham';
     font-weight: 400 600;
@@ -745,7 +741,9 @@
     <br><br>
     <a class="btn-subscribe" href="https://discord.gg/HSZEx8MBnh" target="_blank" rel="noopener">live game chat on discord 👾</a>
     <br>
+    <!-- Hidden for now: remove the comment markers to bring the zine button back
     <a href="https://365hockeygirl.github.io/pwhl-rules-zine/zine.html" target="_blank" rel="noopener" id="zine-link">✂️ PWHL rules zine!</a>
+    -->
     <br><br>
     
     <div id="ig-embed-wrapper"></div>
@@ -841,7 +839,6 @@ const MEDIA = {
     "Minnesota Frost":      "https://365hockeygirl.github.io/pwhl-quiz/img/food/minnesota.png",
     "Vancouver Goldeneyes": "https://365hockeygirl.github.io/pwhl-quiz/img/food/vancouver.png",
     "Seattle Torrent":      "https://365hockeygirl.github.io/pwhl-quiz/img/food/seattle.png",
-    // TODO: upload food images to img/food/ (filenames below), then delete this comment
     "Detroit Clutch":        "https://365hockeygirl.github.io/pwhl-quiz/img/food/detroit.png",
     "Hamilton Havoc":        "https://365hockeygirl.github.io/pwhl-quiz/img/food/hamilton.png",
     "Las Vegas Vanguards":   "https://365hockeygirl.github.io/pwhl-quiz/img/food/lasvegas.png",
@@ -857,7 +854,6 @@ const MEDIA = {
     "Boston Fleet":         "https://365hockeygirl.github.io/pwhl-quiz/img/superhero/boston.png",
     "Montreal Victoire":    "https://365hockeygirl.github.io/pwhl-quiz/img/superhero/montreal.png",
     "Minnesota Frost":      "https://365hockeygirl.github.io/pwhl-quiz/img/superhero/minnesota.png",
-    // TODO: upload superhero images to img/superhero/ (filenames below), then delete this comment
     "Detroit Clutch":        "https://365hockeygirl.github.io/pwhl-quiz/img/superhero/detroit.png",
     "Hamilton Havoc":        "https://365hockeygirl.github.io/pwhl-quiz/img/superhero/hamilton.png",
     "Las Vegas Vanguards":   "https://365hockeygirl.github.io/pwhl-quiz/img/superhero/lasvegas.png",
@@ -873,7 +869,6 @@ const MEDIA = {
     "Boston Fleet":         "https://365hockeygirl.github.io/pwhl-quiz/img/jobs/boston.png",
     "New York Sirens":      "https://365hockeygirl.github.io/pwhl-quiz/img/jobs/newyork.png",
     "Minnesota Frost":      "https://365hockeygirl.github.io/pwhl-quiz/img/jobs/minnesota.png",
-    // TODO: upload job images to img/jobs/ (filenames below), then delete this comment
     "Detroit Clutch":        "https://365hockeygirl.github.io/pwhl-quiz/img/jobs/detroit.png",
     "Hamilton Havoc":        "https://365hockeygirl.github.io/pwhl-quiz/img/jobs/hamilton.png",
     "Las Vegas Vanguards":   "https://365hockeygirl.github.io/pwhl-quiz/img/jobs/lasvegas.png",
@@ -889,7 +884,6 @@ const MEDIA = {
     "Minnesota Frost":      "7hQJA50XrCWABAu5v6QZ4i",  // Don't Stop Me Now - Queen
     "Montreal Victoire":    "5iqrbO0fhuLMiy9tYGanv6",  // C'est la vie - Khaled
     "Ottawa Charge":        "65wPd1hhDlTzg3ODzjkWPw",  // Gonna Celebrate - The Phantoms
-    // TODO: add Spotify track IDs (the part after /track/ in the URL) and a comment with song - artist
     "Detroit Clutch":        "1OppEieGNdItZbE14gLBEv",
     "Hamilton Havoc":        "4bJygwUKrRgq1stlNXcgMg",
     "Las Vegas Vanguards":   "0JNdS1n0ifOP25XvhwAMgM",
@@ -905,7 +899,6 @@ const MEDIA = {
     "Montreal Victoire":    "https://365hockeygirl.github.io/pwhl-quiz/img/players/montreal.png",
     "Ottawa Charge":        "https://365hockeygirl.github.io/pwhl-quiz/img/players/ottawa.png",
     "Toronto Sceptres":     "https://365hockeygirl.github.io/pwhl-quiz/img/players/toronto.png",
-    // TODO: upload player images to img/players/ (filenames below), then delete this comment
     "Detroit Clutch":        "https://365hockeygirl.github.io/pwhl-quiz/img/players/detroit.png",
     "Hamilton Havoc":        "https://365hockeygirl.github.io/pwhl-quiz/img/players/hamilton.png",
     "Las Vegas Vanguards":   "https://365hockeygirl.github.io/pwhl-quiz/img/players/lasvegas.png",
@@ -918,35 +911,35 @@ const questions = [
     text: "Pick a food:",
     mediaKey: "food",
     options: [
-      { label: "Dessert shaped like a baseball? ⚾", sub: "", team: "Ottawa Charge" },
       { label: "Poutine 🍟", sub: "", team: "Montreal Victoire" },
-      { label: "Pizza 🍕", sub: "", team: "New York Sirens" },
-      { label: "Jamaican beef patty 🫓", sub: "", team: "Toronto Sceptres" },
-      { label: "Caesar salad 🥗", sub: "", team: "Boston Fleet" },
+      { label: "Dessert shaped like a baseball? ⚾", sub: "", team: "Ottawa Charge" },
+      { label: "hot dog with ketchup and mustard 🌭", sub: "", team: "Hamilton Havoc" },
       { label: "Hot dish 🥘", sub: "", team: "Minnesota Frost" },
       { label: "Japadog 🌭", sub: "", team: "Vancouver Goldeneyes" },
       { label: "Dick's Drive-In 🍔", sub: "", team: "Seattle Torrent" },
+      { label: "Pizza 🍕", sub: "", team: "New York Sirens" },
+      { label: "Jamaican beef patty 🫓", sub: "", team: "Toronto Sceptres" },
+      { label: "fancy cupcakes 🧁", sub: "", team: "San Jose Sea Lions" },
       { label: "rectangular pizza 🤨", sub: "", team: "Detroit Clutch" },
-      { label: "hot dog with ketchup and mustard 🌭", sub: "", team: "Hamilton Havoc" },
-      { label: "all-you-can-eat-buffet 🦞", sub: "", team: "Las Vegas Vanguards" },
-      { label: "fancy cupcakes 🧁", sub: "", team: "San Jose Sea Lions" }
+      { label: "Caesar salad 🥗", sub: "", team: "Boston Fleet" },
+      { label: "all-you-can-eat-buffet 🦞", sub: "", team: "Las Vegas Vanguards" }
     ]
   },
   {
     text: "Pick a superhero:",
     mediaKey: "superhero",
     options: [
-      { label: "Katara 🌊", sub: "", team: "Seattle Torrent" },
-      { label: "The Flash ⚡", sub: "", team: "Ottawa Charge" },
-      { label: "Supergirl ⭐", sub: "", team: "Toronto Sceptres" },
-      { label: "Kate Bishop (Hawkeye) 🏹", sub: "", team: "Vancouver Goldeneyes" },
-      { label: "Spider-Woman 🕷️", sub: "", team: "New York Sirens" },
       { label: "She-Hulk 💚", sub: "", team: "Boston Fleet" },
+      { label: "Wonder Woman ⚔️", sub: "", team: "Las Vegas Vanguards" },
+      { label: "Katara 🌊", sub: "", team: "Seattle Torrent" },
       { label: "Captain Marvel 🦸‍♀️", sub: "", team: "Montreal Victoire" },
+      { label: "Spider-Woman 🕷️", sub: "", team: "New York Sirens" },
+      { label: "Kate Bishop (Hawkeye) 🏹", sub: "", team: "Vancouver Goldeneyes" },
       { label: "Thanos 💜", sub: "", team: "Minnesota Frost" },
       { label: "Captain America 🛡️", sub: "", team: "Detroit Clutch" },
+      { label: "Supergirl ⭐", sub: "", team: "Toronto Sceptres" },
       { label: "Falcon 🦅", sub: "", team: "Hamilton Havoc" },
-      { label: "Wonder Woman ⚔️", sub: "", team: "Las Vegas Vanguards" },
+      { label: "The Flash ⚡", sub: "", team: "Ottawa Charge" },
       { label: "Aquaman 🔱", sub: "", team: "San Jose Sea Lions" }
     ]
   },
@@ -954,18 +947,18 @@ const questions = [
     text: "Pick your dream job:",
     mediaKey: "jobs",
     options: [
-      { label: "Sailor ⚓", sub: "", team: "Boston Fleet" },
-      { label: "Pop star 🎤", sub: "", team: "Toronto Sceptres" },
+      { label: "Mechanic 🔧", sub: "", team: "Detroit Clutch" },
+      { label: "Aquarium manager 🐠", sub: "", team: "Seattle Torrent" },
+      { label: "Firefighter 🔥", sub: "", team: "Ottawa Charge" },
+      { label: "Bodyguard 🛡️", sub: "", team: "San Jose Sea Lions" },
+      { label: "Welder 💥", sub: "", team: "Hamilton Havoc" },
       { label: "Ice cream shop owner 🍦", sub: "", team: "Minnesota Frost" },
       { label: "Ornithologist 🐦", sub: "", team: "Vancouver Goldeneyes" },
-      { label: "Firefighter 🔥", sub: "", team: "Ottawa Charge" },
-      { label: "Lawyer ⚖️", sub: "", team: "Montreal Victoire" },
-      { label: "Aquarium manager 🐠", sub: "", team: "Seattle Torrent" },
+      { label: "Sailor ⚓", sub: "", team: "Boston Fleet" },
       { label: "EMT 🚑", sub: "", team: "New York Sirens" },
-      { label: "Mechanic 🔧", sub: "", team: "Detroit Clutch" },
-      { label: "Welder 💥", sub: "", team: "Hamilton Havoc" },
       { label: "Astronomer 💫", sub: "", team: "Las Vegas Vanguards" },
-      { label: "Bodyguard 🛡️", sub: "", team: "San Jose Sea Lions" }
+      { label: "Lawyer ⚖️", sub: "", team: "Montreal Victoire" },
+      { label: "Pop star 🎤", sub: "", team: "Toronto Sceptres" }
     ]
   },
   {
@@ -973,38 +966,36 @@ const questions = [
     mediaKey: "songs",
     type: "songs",
     options: [
-      { label: "Bad Reputation 🎸", sub: "Joan Jett", team: "Boston Fleet" },
+      { label: "Gonna Celebrate 🥳", sub: "The Phantoms", team: "Ottawa Charge" },
+      { label: "Empire State of Mind 🗽", sub: "Jay-Z ft. Alicia Keys", team: "New York Sirens" },
       { label: "Pretty Woman 🌹", sub: "Roy Orbison", team: "Toronto Sceptres" },
       { label: "Let's Get Loud 🎉", sub: "Jennifer Lopez", team: "Vancouver Goldeneyes" },
-      { label: "Empire State of Mind 🗽", sub: "Jay-Z ft. Alicia Keys", team: "New York Sirens" },
-      { label: "Misery Business 🖤", sub: "Paramore", team: "Seattle Torrent" },
+      { label: "Bad Reputation 🎸", sub: "Joan Jett", team: "Boston Fleet" },
+      { label: "You Can't Hurry Love ❤️", sub: "The Supremes", team: "Detroit Clutch" },
+      { label: "The Edge Of Glory 🏆", sub: "Lady Gaga", team: "Las Vegas Vanguards" },
       { label: "Don't Stop Me Now 🚀", sub: "Queen", team: "Minnesota Frost" },
       { label: "C'est la vie 🕺", sub: "Khaled", team: "Montreal Victoire" },
-      { label: "Gonna Celebrate 🥳", sub: "The Phantoms", team: "Ottawa Charge" },
-      // TODO: fill in song title (with emoji) and artist for each expansion team
-      { label: "You Can't Hurry Love ❤️", sub: "The Supremes", team: "Detroit Clutch" },
+      { label: "Blow the Whistle 🗣️", sub: "Too $hort", team: "San Jose Sea Lions" },
       { label: "All The Things She Said 👭", sub: "t.A.T.u.", team: "Hamilton Havoc" },
-      { label: "The Edge Of Glory 🏆", sub: "Lady Gaga", team: "Las Vegas Vanguards" },
-      { label: "Blow the Whistle 🗣️", sub: "Too $hort", team: "San Jose Sea Lions" }
+      { label: "Misery Business 🖤", sub: "Paramore", team: "Seattle Torrent" }
     ]
   },
   {
     text: "Pick a player:",
     mediaKey: "players",
     options: [
-      { label: "Abbey Murphy", sub: "", team: "Seattle Torrent" },
-      { label: "Sarah Nurse", sub: "", team: "Vancouver Goldeneyes" },
-      { label: "Megan Keller", sub: "", team: "Boston Fleet" },
       { label: "Sarah Fillier", sub: "", team: "New York Sirens" },
-      { label: "Taylor Fox", sub: "", team: "Minnesota Frost" },
       { label: "Marie-Philip Poulin", sub: "", team: "Montreal Victoire" },
-      { label: "Gwyn Philips", sub: "", team: "Ottawa Charge" },
-      { label: "Emma Maltais", sub: "", team: "Toronto Sceptres" },
-      // TODO: fill in player name for each expansion team
+      { label: "Sarah Nurse", sub: "", team: "Vancouver Goldeneyes" },
       { label: "Hilary Knight", sub: "", team: "Detroit Clutch" },
-      { label: "Alina Müller", sub: "", team: "Hamilton Havoc" },
+      { label: "Gwyn Philips", sub: "", team: "Ottawa Charge" },
       { label: "Erin Ambrose", sub: "", team: "Las Vegas Vanguards" },
-      { label: "Laila Edwards", sub: "", team: "San Jose Sea Lions" }
+      { label: "Abbey Murphy", sub: "", team: "Seattle Torrent" },
+      { label: "Laila Edwards", sub: "", team: "San Jose Sea Lions" },
+      { label: "Alina Müller", sub: "", team: "Hamilton Havoc" },
+      { label: "Megan Keller", sub: "", team: "Boston Fleet" },
+      { label: "Emma Maltais", sub: "", team: "Toronto Sceptres" },
+      { label: "Taylor Fox", sub: "", team: "Minnesota Frost" }
     ]
   },
   {
