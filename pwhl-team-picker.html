@@ -1011,6 +1011,15 @@ const questions = [
     ]
   },
   {
+    text: "Do you like rooting for an underdog?",
+    type: "underdog",
+    options: [
+      { label: "Yes, I love an underdog", underdog: "yes" },
+      { label: "No, I want to win! 🏆", underdog: "no" },
+      { label: "No preference 🤷‍♀️", underdog: "none" }
+    ]
+  },
+  {
     text: "Canada or USA (or neither)?",
     type: "country",
     options: [
@@ -1103,13 +1112,23 @@ function selectOption(i) {
 }
 
 const CANADIAN_TEAMS = ["Vancouver Goldeneyes", "Montreal Victoire", "Ottawa Charge", "Toronto Sceptres", "Hamilton Havoc"];
+const UNDERDOG_TEAMS = ["New York Sirens", "Ottawa Charge", "Seattle Torrent", "Toronto Sceptres"];
+const FAVORITE_TEAMS = ["Minnesota Frost", "Montreal Victoire", "Boston Fleet"];
 const US_TEAMS = ["Seattle Torrent", "Boston Fleet", "New York Sirens", "Minnesota Frost", "Detroit Clutch", "Las Vegas Vanguards", "San Jose Sea Lions"];
 
 function next() {
   const q = questions[currentQuestion];
   const chosen = q.options[answers[currentQuestion]];
 
-  if (q.type === 'country') {
+  if (q.type === 'underdog') {
+    // 1 point each: "yes" favors the underdogs, "no" favors the established teams
+    if (chosen.underdog === 'yes') {
+      UNDERDOG_TEAMS.forEach(t => scores[t]++);
+    } else if (chosen.underdog === 'no') {
+      FAVORITE_TEAMS.forEach(t => scores[t]++);
+    }
+    // 'none' adds no points
+  } else if (q.type === 'country') {
     // Award 2 bonus points to matching teams
     if (chosen.country === 'canada') {
       CANADIAN_TEAMS.forEach(t => scores[t] += 2);
