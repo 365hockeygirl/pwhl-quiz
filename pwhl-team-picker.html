@@ -1076,7 +1076,7 @@ function renderQuestion() {
       const imgSrc = MEDIA[q.mediaKey][team];
       btn.className = 'opt has-image' + (isSelected ? ' selected' : '');
       btn.innerHTML =
-        `<img class="opt-img" src="${imgSrc}" alt="${o.label}" loading="lazy" onerror="this.style.display='none'">` +
+        `<img class="opt-img" src="${imgSrc}" alt="${o.label}" onerror="this.style.display='none'">` +
         `<span class="opt-label">${o.label}</span>` +
         (o.sub ? `<span class="opt-sub">${o.sub}</span>` : '');
     } else {
@@ -1318,6 +1318,25 @@ Object.entries(LOGOS).forEach(function([team, url], i) {
   titleScreen.addEventListener('touchmove', onTouch, { passive: true });
   titleScreen.addEventListener('touchend', clearPointer);
   titleScreen.addEventListener('touchcancel', clearPointer);
+})();
+
+// ---- Preload quiz images while people are on the title screen ----
+// Starts as soon as the page loads, in question order, so every option image is
+// already in the browser cache by the time each question appears.
+const preloadedImages = [];  // keep references so the browser doesn't discard them
+(function preloadImages() {
+  const urls = [];
+  questions.forEach(function(q) {
+    if (!q.mediaKey || q.mediaKey === 'songs' || !MEDIA[q.mediaKey]) return;
+    Object.values(MEDIA[q.mediaKey]).forEach(function(u) { urls.push(u); });
+  });
+  Object.values(LOGOS).forEach(function(u) { urls.push(u); });   // result-screen logos
+  urls.forEach(function(u) {
+    if (typeof u !== 'string' || u.indexOf('http') !== 0 || u.indexOf('PLACEHOLDER') !== -1) return;
+    const img = new Image();
+    img.src = u;
+    preloadedImages.push(img);
+  });
 })();
 
 // Set black background for title screen
